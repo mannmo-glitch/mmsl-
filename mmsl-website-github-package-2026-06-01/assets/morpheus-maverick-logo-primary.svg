@@ -1,0 +1,19 @@
+<svg width="1080" height="320" viewBox="0 0 1080 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Morpheus Maverick Solution Limited primary logo</title>
+  <desc id="desc">A sharp MMS monogram with a luminous center lens beside the company wordmark.</desc>
+  <rect width="1080" height="320" fill="transparent"/>
+  <g transform="translate(48 50)">
+    <path d="M112 0L206 54V166L112 220L18 166V54L112 0Z" fill="#111827"/>
+    <path d="M112 18L190 63V157L112 202L34 157V63L112 18Z" stroke="#14B8A6" stroke-width="6"/>
+    <path d="M58 154V64L112 139L166 64V154H141V123L118 157H106L83 123V154H58Z" fill="#F8FAFC"/>
+    <path d="M112 69L132 101L112 133L92 101L112 69Z" fill="#F59E0B"/>
+    <path d="M112 88L120 101L112 114L104 101L112 88Z" fill="#111827"/>
+    <path d="M185 32L203 50L171 58L185 32Z" fill="#F59E0B"/>
+  </g>
+  <g transform="translate(318 94)">
+    <text x="0" y="58" fill="#111827" font-family="Avenir Next, Inter, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="0">Morpheus Maverick</text>
+    <text x="2" y="108" fill="#334155" font-family="Avenir Next, Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="500" letter-spacing="5">SOLUTION LIMITED</text>
+    <rect x="2" y="130" width="448" height="6" rx="3" fill="#14B8A6"/>
+    <rect x="464" y="130" width="80" height="6" rx="3" fill="#F59E0B"/>
+  </g>
+</svg>

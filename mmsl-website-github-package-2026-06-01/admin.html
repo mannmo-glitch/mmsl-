@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CMS 後台 | Morpheus Maverick</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <main class="login-screen" data-login-screen>
+      <form class="login-card" data-login-form>
+        <h1>網站內容後台</h1>
+        <p>請登入後管理網站內容。</p>
+        <label>
+          Username
+          <input id="cms-username" type="text" autocomplete="username" required />
+        </label>
+        <label>
+          Password
+          <span class="password-field">
+            <input id="cms-password" type="password" autocomplete="current-password" required />
+            <button class="password-toggle" type="button" data-password-toggle="cms-password" aria-label="顯示密碼" title="顯示密碼">👁</button>
+          </span>
+        </label>
+        <button type="submit">登入</button>
+        <p id="login-status" role="status"></p>
+      </form>
+    </main>
+
+    <div class="admin-app" data-admin-app hidden>
+      <header class="admin-header">
+      <div>
+        <h1>網站內容後台</h1>
+      </div>
+      <div class="header-actions">
+        <a href="/" target="_blank" rel="noopener">開啟前台</a>
+        <button id="logout-button" class="button-secondary" type="button">登出</button>
+      </div>
+      </header>
+
+      <main class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="credential-summary" id="credential-summary">
+          <div>
+            <span>Login Username</span>
+            <strong id="current-username">admin</strong>
+          </div>
+          <button id="credential-edit-button" type="button">更改</button>
+        </div>
+        <form id="credential-form" class="credential-form" hidden>
+          <h2>更改 Login 資料</h2>
+          <label>
+            Username
+            <input id="settings-username" type="text" autocomplete="username" required />
+          </label>
+          <label>
+            Password
+            <span class="password-field">
+              <input id="settings-password" type="password" autocomplete="new-password" required />
+              <button class="password-toggle" type="button" data-password-toggle="settings-password" aria-label="顯示密碼" title="顯示密碼">👁</button>
+            </span>
+          </label>
+          <label>
+            Confirm Password
+            <span class="password-field">
+              <input id="settings-confirm-password" type="password" autocomplete="new-password" required />
+              <button class="password-toggle" type="button" data-password-toggle="settings-confirm-password" aria-label="顯示密碼" title="顯示密碼">👁</button>
+            </span>
+          </label>
+          <button type="submit">更新登入資料</button>
+          <p id="credential-status" role="status"></p>
+        </form>
+        <nav>
+          <a href="#basic">基本資料</a>
+          <a href="#hero">首頁</a>
+          <a href="#trust">信任區</a>
+          <a href="#about">關於我們</a>
+          <a href="#services">服務</a>
+          <a href="#process">流程</a>
+          <a href="#projects">案例</a>
+          <a href="#testimonials">評價</a>
+          <a href="#contact">聯絡</a>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+        <div class="content-toolbar">
+          <p id="save-status" role="status"></p>
+          <div class="editor-actions">
+            <button id="edit-button" type="button">更改內容</button>
+            <button id="save-button" type="button" hidden>儲存</button>
+            <button id="cancel-button" class="button-secondary" type="button" hidden>取消</button>
+          </div>
+        </div>
+
+        <form id="cms-form" class="admin-form">
+        <section id="basic" class="panel">
+          <h2>基本資料</h2>
+          <div class="grid-2">
+            <label>網站 Title<input name="site.title" /></label>
+            <label>Footer 文字<input name="site.footer" /></label>
+            <label>Logo 圖片路徑<input name="site.logo" data-image-path /></label>
+            <label>社交分享圖片路徑<input name="site.ogImage" data-image-path /></label>
+          </div>
+          <div class="image-tools">
+            <div class="image-uploader" data-image-upload="site.logo">
+              <img alt="Logo 預覽" />
+              <div>
+                <strong>Logo</strong>
+                <p>建議使用 SVG 或透明 PNG。</p>
+                <input type="file" accept="image/*" />
+              </div>
+            </div>
+            <div class="image-uploader" data-image-upload="site.ogImage">
+              <img alt="社交分享圖片預覽" />
+              <div>
+                <strong>社交分享圖片</strong>
+                <p>用於分享連結時的預覽圖。</p>
+                <input type="file" accept="image/*" />
+              </div>
+            </div>
+          </div>
+          <label>Meta Description<textarea name="site.description" rows="3"></textarea></label>
+        </section>
+
+        <section id="hero" class="panel">
+          <h2>首頁 Hero</h2>
+          <div class="grid-3">
+            <label>標題第一行<input name="hero.titleTop" /></label>
+            <label>標題重點<input name="hero.titleMain" /></label>
+            <label>標題尾段<input name="hero.titleTail" /></label>
+          </div>
+          <label>副標題<textarea name="hero.copy" rows="3"></textarea></label>
+          <label>CTA 文字<input name="hero.cta" /></label>
+          <label>Hero 圖片路徑<input name="hero.image" data-image-path /></label>
+          <div class="image-tools">
+            <div class="image-uploader image-uploader-wide" data-image-upload="hero.image">
+              <img alt="Hero 圖片預覽" />
+              <div>
+                <strong>Hero 背景圖</strong>
+                <p>建議使用橫向 JPG / PNG / WebP。</p>
+                <input type="file" accept="image/*" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="trust" class="panel">
+          <h2>信任建立區</h2>
+          <label>標題<input name="trust.title" /></label>
+          <div id="trust-album-editor" class="repeater"></div>
+          <div id="trust-editor" class="repeater"></div>
+        </section>
+
+        <section id="about" class="panel">
+          <h2>關於我們</h2>
+          <label>細標籤<input name="about.eyebrow" /></label>
+          <label>標題<input name="about.title" /></label>
+          <label>背景圖片路徑<input name="about.backgroundImage" data-image-path /></label>
+          <div class="image-tools">
+            <div class="image-uploader image-uploader-wide" data-image-upload="about.backgroundImage">
+              <img alt="關於我們背景預覽" />
+              <div>
+                <strong>About 背景圖</strong>
+                <p>圖片會自動加黑色透明遮罩。</p>
+                <input type="file" accept="image/*" />
+              </div>
+            </div>
+          </div>
+          <label>段落 1<textarea name="about.paragraphs.0" rows="4"></textarea></label>
+          <label>段落 2<textarea name="about.paragraphs.1" rows="5"></textarea></label>
+        </section>
+
+        <section id="services" class="panel">
+          <h2>服務範圍</h2>
+          <label>標題<input name="services.title" /></label>
+          <div id="services-editor" class="repeater"></div>
+        </section>
+
+        <section id="process" class="panel">
+          <h2>工程流程</h2>
+          <label>標題<input name="process.title" /></label>
+          <div id="process-editor" class="repeater"></div>
+        </section>
+
+        <section id="projects" class="panel">
+          <h2>案例展示</h2>
+          <div class="grid-2">
+            <label>標題<input name="projects.title" /></label>
+            <label>副標題<input name="projects.subtitle" /></label>
+          </div>
+          <div id="project-styles-editor" class="repeater"></div>
+        </section>
+
+        <section id="testimonials" class="panel">
+          <div class="panel-heading">
+            <h2>客戶評價</h2>
+            <button id="add-testimonial" type="button">新增評價</button>
+          </div>
+          <label>標題<input name="testimonials.title" /></label>
+          <div id="testimonials-editor" class="repeater"></div>
+        </section>
+
+        <section id="contact" class="panel">
+          <h2>聯絡資料</h2>
+          <div class="grid-2">
+            <label>細標籤<input name="contact.eyebrow" /></label>
+            <label>標題<input name="contact.title" /></label>
+            <label>電話<input name="contact.phone" /></label>
+            <label>WhatsApp 號碼<input name="contact.whatsapp" /></label>
+            <label>Email<input name="contact.email" /></label>
+            <label>辦公時間<input name="contact.hours" /></label>
+          </div>
+          <label>副標題<textarea name="contact.subtitle" rows="2"></textarea></label>
+          <label>中文地址<textarea name="contact.addressZh" rows="2"></textarea></label>
+          <label>英文地址<textarea name="contact.addressEn" rows="2"></textarea></label>
+          <label>Google Map 搜尋地址<textarea name="contact.mapQuery" rows="2"></textarea></label>
+        </section>
+        </form>
+      </div>
+      </main>
+    </div>
+
+    <script src="admin.js?v=content-toolbar"></script>
+  </body>
+</html>

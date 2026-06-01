@@ -1,0 +1,208 @@
+{
+  "site": {
+    "title": "Morpheus Maverick Solution Limited | 專業簡樸房裝修及改裝工程",
+    "description": "專為業主及投資者而設，提供符合政府標準的一站式簡樸房及分間單位改裝服務，熟悉通風、採光、消防及面積要求。",
+    "logo": "assets/morpheus-maverick-logo-primary.svg",
+    "ogImage": "assets/hero-interior.png",
+    "footer": "© 2026 Morpheus Maverick Solution Limited. All rights reserved."
+  },
+  "hero": {
+    "image": "assets/hero-interior.png",
+    "titleTop": "專業「簡樸房」裝修及改裝工程 ——",
+    "titleMain": "助您輕鬆迎合",
+    "titleTail": "新法規",
+    "copy": "專為業主及投資者而設，提供符合政府標準的一站式分間單位改裝服務。熟悉通風、採光、消防及面積要求，助您快速合規，安心收租。",
+    "cta": "立即免費度尺及初步報價"
+  },
+  "trust": {
+    "eyebrow": "",
+    "title": "點解選擇我們？你的回報，我們的專業",
+    "album": [
+      "assets/trust-album/trust-01.jpg",
+      "assets/trust-album/trust-02.jpg",
+      "assets/trust-album/trust-03.jpg",
+      "assets/trust-album/trust-04.jpg",
+      "assets/trust-album/trust-05.jpg"
+    ],
+    "items": [
+      {
+        "icon": "🏆",
+        "title": "熟讀政府法規",
+        "body": "緊貼最新「簡樸房」發牌及登記制度，確保面積、窗戶及獨立洗手間符合標準。"
+      },
+      {
+        "icon": "⏱",
+        "title": "極速施工起貨",
+        "body": "明白「時間就是租金」，我們承諾嚴守貨期，將單位丟空期減至最低。"
+      },
+      {
+        "icon": "💰",
+        "title": "高回報建材方案",
+        "body": "選用高防潮、耐磨、易清潔的實用建材，大幅減低日後租客損耗及維修成本。"
+      },
+      {
+        "icon": "🛡",
+        "title": "明碼實價零隱藏",
+        "body": "按實用面積及改裝要求提供精準報價，絕不中途亂加價，保障您的投資預算。"
+      },
+      {
+        "icon": "👷",
+        "title": "專業水電泥水班底",
+        "body": "專注處理複雜的劏房渠管、防水及獨立電錶工程，杜絕漏水及電力超負荷隱患。"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "",
+    "title": "關於我們 — 您最可靠的物業投資拍檔",
+    "backgroundImage": "assets/about-background.jpg",
+    "paragraphs": [
+      "隨着政府推出「簡樸房」規管制度，不少業主都擔心現有單位不合規格，面臨被取締或需要花費鉅額改裝的風險。",
+      "我們團隊擁有多年的分間單位改裝經驗，深知業主在「合規」與「控制成本」之間的掙扎。我們並非一般的家居裝修公司，而是專注於「簡樸房升級與改裝」的專家。從評估現有單位是否符合最低面積（8平方米）、窗戶通風要求，到重新規劃獨立廁所及消防設施，我們都能提供最具成本效益的方案。助您化解法規危機，讓物業順利過渡，繼續帶來穩定的租金回報。"
+    ]
+  },
+  "services": {
+    "eyebrow": "",
+    "title": "一站式簡樸房改裝及工程服務",
+    "items": [
+      {
+        "icon": "📋",
+        "title": "現有劏房合規升級",
+        "body": "針對未達標的單位進行局部改裝，如加裝窗戶、改善通風、擴大面積至法定最低標準，助您順利取得認證。"
+      },
+      {
+        "icon": "🚽",
+        "title": "獨立洗手間及水電工程",
+        "body": "專業規劃及加建符合規定的獨立廁所。妥善處理來去水、防水層及加裝獨立水電錶，杜絕租務糾紛。"
+      },
+      {
+        "icon": "🧯",
+        "title": "消防及安全改善",
+        "body": "安裝符合消防處規格的防火門、獨立火警偵測器及滅火筒，保障租客安全，滿足發牌條件。"
+      },
+      {
+        "icon": "📐",
+        "title": "全新簡樸房圖則及分間",
+        "body": "為空置單位或舊樓提供全新分間規劃。在合法合規的前提下，為業主爭取最大化的空間實用率及租金回報。"
+      },
+      {
+        "icon": "🛠",
+        "title": "耐用翻新及維修套餐",
+        "body": "提供專為出租物業而設的「翻新套餐」，包翻新油漆、修補漏水、更換耐磨地板等，極速令單位煥然一新，加快起租。"
+      }
+    ]
+  },
+  "process": {
+    "title": "5 步完成改裝，輕鬆準備收租",
+    "items": [
+      {
+        "number": "01",
+        "title": "初步諮詢及法規評估",
+        "body": "了解單位現況，初步評估是否符合「簡樸房」標準及所需改裝範圍。"
+      },
+      {
+        "number": "02",
+        "title": "上門度尺及方案設計",
+        "body": "實地勘察渠管及結構，提供符合法例要求（如通風、採光）的空間規劃方案。"
+      },
+      {
+        "number": "03",
+        "title": "精準報價及確認",
+        "body": "提供透明的工程收費明細，確認預算及施工期後簽妥合約。"
+      },
+      {
+        "number": "04",
+        "title": "高效施工及監工",
+        "body": "專業團隊按時施工，妥善處理最棘手的泥水及水電工程，定期向業主匯報進度。"
+      },
+      {
+        "number": "05",
+        "title": "完工驗收及售後保養",
+        "body": "確保工程符合簡樸房基本要求，交付後提供執漏及保養，讓業主安心放租。"
+      }
+    ]
+  },
+  "projects": {
+    "title": "簡樸房設計風格",
+    "subtitle": "不同出租單位可以因應定位、預算及租客對象，打造乾淨耐用又具吸引力的簡樸房風格。",
+    "styles": [
+      {
+        "title": "和諧風",
+        "body": "以溫潤木色及柔和中性色為主，營造自然、舒服、容易打理的出租空間。",
+        "thumbnail": "assets/portfolio/harmony-04.jpeg",
+        "images": [
+          "assets/portfolio/harmony-01.jpeg",
+          "assets/portfolio/harmony-02.jpeg",
+          "assets/portfolio/harmony-03.jpeg",
+          "assets/portfolio/harmony-04.jpeg",
+          "assets/portfolio/harmony-05.jpeg",
+          "assets/portfolio/harmony-06.jpeg"
+        ]
+      },
+      {
+        "title": "柔和風",
+        "body": "以明亮淺色、簡潔線條及實用收納為核心，令細單位更通透、更易吸引租客。",
+        "thumbnail": "assets/portfolio/soft-02.jpeg",
+        "images": [
+          "assets/portfolio/soft-01.jpeg",
+          "assets/portfolio/soft-02.jpeg",
+          "assets/portfolio/soft-03.jpeg",
+          "assets/portfolio/soft-04.jpeg",
+          "assets/portfolio/soft-05.jpeg"
+        ]
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "客戶口碑，信心保證",
+    "items": [
+      {
+        "stars": "★★★★★",
+        "quote": "之前聽過好多裝修中伏經歷，好彩搵到佢哋！報價清晰無隱藏收費，師傅好有交帶，最驚喜係比預期早咗完工！",
+        "author": "— 陳生，大埔住宅全屋裝修"
+      },
+      {
+        "stars": "★★★★★",
+        "quote": "開舖最緊要快同靚。工程統籌好幫得手，水電同消防都搞得好妥當，令我可以專心籌備開張。",
+        "author": "— 林小姐，旺角咖啡店裝修"
+      },
+      {
+        "stars": "★★★★★",
+        "quote": "因為預算有限，一開始好擔心。但佢哋會按我嘅筆直提供最務實嘅建議，溝通好清晰，完工效果超出想像！",
+        "author": "— 張生，觀塘寫字樓翻新"
+      },
+      {
+        "stars": "★★★★★",
+        "quote": "師傅好準時，每日收工前都會清理現場。成個過程比我想像中有條理，住緊人裝修都冇咁大壓力。",
+        "author": "— 黃小姐，荃灣廚房翻新"
+      },
+      {
+        "stars": "★★★★★",
+        "quote": "報價寫得好清楚，邊項包、邊項唔包都講明。中途有變動都會先確認，唔會突然加錢。",
+        "author": "— 李先生，將軍澳新樓裝修"
+      },
+      {
+        "stars": "★★★★★",
+        "quote": "我哋間美容院時間好趕，佢哋幫我哋排得好密，最後準時交場，燈光同間隔都做到我想要嘅感覺。",
+        "author": "— 何小姐，銅鑼灣美容院裝修"
+      },
+      {
+        "stars": "★★★★★",
+        "quote": "舊屋翻新好多隱藏問題，項目統籌會逐樣解釋同提供方案，最後效果實用又乾淨。",
+        "author": "— 吳太，紅磡舊樓翻新"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "準備好展開您的裝修大計嗎？",
+    "subtitle": "歡迎隨時聯絡我們，獲取免費初步報價及專業意見！",
+    "phone": "+852 9421 5798",
+    "whatsapp": "85294215798",
+    "email": "info@yourcompany.com",
+    "addressZh": "九龍亞皆老街 56-62 號利安大廈 1 樓 A 室 A 單位",
+    "addressEn": "Room A, Flat A, 1/F, Lee On Building, Nos. 56-62 Argyle Street, Kowloon, KL",
+    "hours": "星期一至六 09:00 - 18:00",
+    "mapQuery": "Room A Flat A 1/F Lee On Building Nos. 56-62 Argyle Street Kowloon KL"
+  }
+}
