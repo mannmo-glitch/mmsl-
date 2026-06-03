@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-HK" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TL Marketing Assistant</title>
+  
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {},
+      }
+    }
+  </script>
+  
+  <!-- React & ReactDOM (CDN) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  
+  <!-- Babel (負責在瀏覽器即時編譯 JSX) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <style>
+    /* 隱藏但保留功能的滾動條樣式 */
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 10px; }
+    .custom-scrollbar:hover::-webkit-scrollbar-thumb { background: rgba(107, 114, 128, 0.8); }
+    body { background-color: #030712; color: #f3f4f6; }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans antialiased overflow-x-hidden">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // --- 內建 SVG Icons 組件 ---
+    const Icon = ({ path, className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        {path}
+      </svg>
+    );
+
+    const Globe = ({className}) => <Icon className={className} path={<><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></>} />;
+    const Upload = ({className}) => <Icon className={className} path={<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></>} />;
+    const ImageIcon = ({className}) => <Icon className={className} path={<><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></>} />;
+    const ChevronRight = ({className}) => <Icon className={className} path={<path d="m9 18 6-6-6-6"/>} />;
+    const ChevronLeft = ({className}) => <Icon className={className} path={<path d="m15 18-6-6 6-6"/>} />;
+    const Check = ({className}) => <Icon className={className} path={<path d="M20 6 9 17l-5-5"/>} />;
+    const Sparkles = ({className}) => <Icon className={className} path={<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>} />;
+    const Type = ({className}) => <Icon className={className} path={<><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></>} />;
+    const Palette = ({className}) => <Icon className={className} path={<><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></>} />;
+    const MessageSquare = ({className}) => <Icon className={className} path={<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>} />;
+    const ChevronDown = ({className}) => <Icon className={className} path={<path d="m6 9 6 6 6-6"/>} />;
+
+    // --- Background Images ---
+    const bgImages = [
+      'https://images.unsplash.com/photo-1552611052-33e04de081de?q=80&w=2000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1559314809-0d155014e29e?q=80&w=2000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?q=80&w=2000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1541529086526-db283c563270?q=80&w=2000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?q=80&w=2000&auto=format&fit=crop'
+    ];
+
+    // --- i18n Dictionary ---
+    const dict = {
+      en: {
+        landingTitle: "AI Social Media Post Assistant",
+        landingDesc: "Transform your food photos into professional, ready-to-post 4:5 promotional posters with AI-generated copy and styling in just seconds.",
+        feat1: "Smart Styling",
+        feat2: "Brand Voice Copy",
+        feat3: "One-Click Export",
+        tryNow: "Try it Now",
+        title: "TL Marketing Assistant",
+        subtitle: "Generate 4:5 social posts with AI.",
+        step1: "Main Dish",
+        step2: "Design",
+        step3: "Copywriting",
+        restaurantName: "1. Restaurant Name",
+        showOnPoster: "On poster",
+        position: "Position",
+        posTopLeft: "Top left",
+        posTopRight: "Top right",
+        posBottomLeft: "Bottom left",
+        posBottomRight: "Bottom right",
+        logoUpload: "2. Restaurant Logo",
+        logoDesc: "Max 2MB. Optional.",
+        dishName: "3. Main Dish Item",
+        dishNamePlaceholder: "e.g. Sushi, Claypot Rice, Beef Noodles...",
+        dishImage: "4. Dish Photo",
+        dishDesc: "Max 4MB. Required. (JPEG/PNG/WebP)",
+        dragDrop: "Click or drag file to upload",
+        cuisine: "Cuisine",
+        cuisineDesc: "Select a style for design references.",
+        posterCopy: "On-Poster Copy",
+        posterCopyDesc: "Exact wording printed on the image. (Line breaks = separate lines)",
+        posterCopyPlaceholder: "e.g., \nLimited Time Offer!\nTry our new Truffle Pasta.",
+        copyStyle: "Caption Style",
+        styleFriendly: "Friendly & Casual",
+        styleFriendlyDesc: "Conversational HK tone.",
+        stylePro: "Professional",
+        styleProDesc: "Composed brand voice.",
+        styleFestive: "Festive / Event",
+        styleFestiveDesc: "Tailored for holidays.",
+        captionNotes: "Caption Rough Notes",
+        captionNotesDesc: "Ideas or keywords for the AI to expand into a full caption.",
+        captionNotesPlaceholder: "e.g., Mention the 20% discount for students, highlight the truffle aroma...",
+        back: "Back",
+        next: "Next",
+        generate: "Generate",
+        generating: "AI is cooking your design...",
+        success: "Success!",
+        successDesc: "Your social post is ready! (Prototype End)",
+        createAnother: "Create Another Post"
+      },
+      zh: {
+        landingTitle: "AI 社交媒體帖文助手",
+        landingDesc: "只需上載美食相片，AI 即時為你配搭排版與專屬文案，一鍵極速生成完美的 4:5 宣傳海報。",
+        feat1: "🎨 智能風格排版",
+        feat2: "✍️ 專屬品牌口吻",
+        feat3: "🚀 一鍵極速輸出",
+        tryNow: "立即試用",
+        title: "TL 營銷助手",
+        subtitle: "AI 快速生成 4:5 社交媒體帖文",
+        step1: "主菜推介",
+        step2: "設計風格",
+        step3: "帖文文案",
+        restaurantName: "1. 餐廳名稱",
+        showOnPoster: "顯示在海報上",
+        position: "擺放位置",
+        posTopLeft: "左上 (Top left)",
+        posTopRight: "右上 (Top right)",
+        posBottomLeft: "左下 (Bottom left)",
+        posBottomRight: "右下 (Bottom right)",
+        logoUpload: "2. 餐廳商標 (Logo)",
+        logoDesc: "上限 2MB (非必填)",
+        dishName: "3. 主菜名稱",
+        dishNamePlaceholder: "例如：壽司、煲仔飯、牛肉麵、肉骨茶",
+        dishImage: "4. 主菜相片",
+        dishDesc: "上限 4MB (必填，支援 JPEG/PNG/WebP)",
+        dragDrop: "點擊或拖拽檔案至此上載",
+        cuisine: "菜式",
+        cuisineDesc: "選擇菜系以獲取相關設計參考。",
+        posterCopy: "海報文字內容",
+        posterCopyDesc: "將直接印在海報上的文字（換行即代表分行顯示）。",
+        posterCopyPlaceholder: "例如：\n期間限定！\n立即品嚐全新黑松露意粉。",
+        copyStyle: "文案風格 (Caption Tone)",
+        styleFriendly: "輕鬆親切",
+        styleFriendlyDesc: "地道香港口吻，拉近距離。",
+        stylePro: "專業穩重",
+        styleProDesc: "展現品牌專業形象。",
+        styleFestive: "節日慶典",
+        styleFestiveDesc: "配合特定節日氣氛。",
+        captionNotes: "Caption 備註 / 重點",
+        captionNotesDesc: "提供關鍵字或重點，AI 會幫你擴寫成完整帖文。",
+        captionNotesPlaceholder: "例如：提及學生有 8 折優惠，強調黑松露香味...",
+        back: "返回",
+        next: "下一步",
+        generate: "生成",
+        generating: "AI 正在為你烹調設計...",
+        success: "生成成功！",
+        successDesc: "你的社交媒體帖文已經準備好！(原型展示完畢)",
+        createAnother: "建立新帖文"
+      }
+    };
+
+    const cuisines = [
+      { id: 'hk', label: { en: 'Hong Kong', zh: '港式' } },
+      { id: 'cantonese', label: { en: 'Cantonese', zh: '粵菜 / 廣東' } },
+      { id: 'taiwanese', label: { en: 'Taiwanese', zh: '台灣菜' } },
+      { id: 'japanese', label: { en: 'Japanese', zh: '日本菜' } },
+      { id: 'korean', label: { en: 'Korean', zh: '韓國菜' } },
+      { id: 'thai', label: { en: 'Thai', zh: '泰國菜' } },
+      { id: 'vietnamese', label: { en: 'Vietnamese', zh: '越南菜' } },
+      { id: 'singaporean', label: { en: 'Singaporean', zh: '星洲 / 新加坡菜' } },
+      { id: 'malaysian', label: { en: 'Malaysian', zh: '馬來西亞菜' } },
+      { id: 'indonesian', label: { en: 'Indonesian', zh: '印尼菜' } },
+      { id: 'indian', label: { en: 'Indian', zh: '印度菜' } },
+      { id: 'western', label: { en: 'Western', zh: '西式' } },
+      { id: 'mediterranean', label: { en: 'Mediterranean', zh: '地中海菜' } },
+      { id: 'chinese_other', label: { en: 'Chinese (Others)', zh: '中菜（京川滬等）' } },
+    ];
+
+    const App = () => {
+      const theme = 'dark'; 
+      const [lang, setLang] = useState('zh');
+      const [isStarted, setIsStarted] = useState(false);
+      const [step, setStep] = useState(1);
+      const [isGenerating, setIsGenerating] = useState(false);
+      const [isDone, setIsDone] = useState(false);
+      const [bgIndex, setBgIndex] = useState(0);
+
+      const [formData, setFormData] = useState({
+        restaurantName: '',
+        showName: true,
+        namePosition: 'top-left',
+        logoPreview: null,
+        showLogo: true,
+        logoPosition: 'top-left',
+        dishName: '',
+        dishPreview: null,
+        cuisine: 'hk',
+        posterCopy: '',
+        copyStyle: 'friendly',
+        captionNotes: ''
+      });
+
+      const t = dict[lang];
+
+      useEffect(() => {
+        document.documentElement.classList.add('dark');
+      }, []);
+
+      useEffect(() => {
+        const interval = setInterval(() => {
+          setBgIndex((prev) => (prev + 1) % bgImages.length);
+        }, 8000);
+        return () => clearInterval(interval);
+      }, []);
+
+      const handleImageUpload = (e, field) => {
+        const file = e.target.files[0];
+        if (file) {
+          const url = URL.createObjectURL(file);
+          setFormData({ ...formData, [field]: url });
+        }
+      };
+
+      const simulateGeneration = () => {
+        setIsGenerating(true);
+        setTimeout(() => {
+          setIsGenerating(false);
+          setIsDone(true);
+        }, 3000);
+      };
+
+      const steps = [
+        { num: 1, title: t.step1, icon: <ImageIcon className="w-5 h-5" /> },
+        { num: 2, title: t.step2, icon: <Palette className="w-5 h-5" /> },
+        { num: 3, title: t.step3, icon: <MessageSquare className="w-5 h-5" /> }
+      ];
+
+      const CustomToggle = ({ checked, onChange, label }) => (
+        <label className="flex items-center gap-2 cursor-pointer group">
+          <span className={`text-xs whitespace-nowrap transition-colors ${theme === 'dark' ? 'text-gray-300 group-hover:text-white' : 'text-gray-600 group-hover:text-gray-900'}`}>
+            {label}
+          </span>
+          <div className="relative flex-shrink-0">
+            <input type="checkbox" className="sr-only" checked={checked} onChange={onChange} />
+            <div className={`block w-10 h-6 rounded-full transition-colors ${checked ? 'bg-indigo-600' : (theme === 'dark' ? 'bg-gray-700' : 'bg-gray-300')}`}></div>
+            <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${checked ? 'translate-x-4' : ''}`}></div>
+          </div>
+        </label>
+      );
+
+      return (
+        <div className={`relative min-h-screen font-sans transition-colors duration-300 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>
+          
+          <div className="fixed inset-0 z-0 bg-black overflow-hidden pointer-events-none">
+            {bgImages.map((src, idx) => (
+              <img
+                key={src}
+                src={src}
+                alt="background"
+                className={`absolute inset-0 w-full h-full object-cover transition-all duration-[2000ms] ease-in-out ${
+                  idx === bgIndex ? 'opacity-100' : 'opacity-0'
+                } ${isStarted ? 'scale-110 blur-md' : 'scale-100 blur-none'}`}
+              />
+            ))}
+            <div className={`absolute inset-0 transition-colors duration-1000 ${isStarted ? 'bg-black/50' : 'bg-black/40'}`}></div>
+          </div>
+
+          {!isStarted && (
+            <div className="relative z-10 flex flex-col min-h-screen animate-in fade-in duration-700">
+              <nav className="flex justify-end items-center px-4 py-4 sm:px-6 lg:px-8">
+                <div className="flex items-center gap-3">
+                  <button 
+                    onClick={() => setLang(lang === 'en' ? 'zh' : 'en')}
+                    className="p-2 px-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition-colors flex items-center gap-2 text-sm font-medium text-white shadow-sm"
+                  >
+                    <Globe className="w-4 h-4" />
+                    <span className="hidden sm:inline">{lang === 'en' ? '繁體' : 'EN'}</span>
+                  </button>
+                </div>
+              </nav>
+
+              <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 text-center pb-20">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-xl tracking-tight max-w-4xl">
+                  {t.landingTitle}
+                </h1>
+                
+                <p className="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl drop-shadow-md leading-relaxed font-light">
+                  {t.landingDesc}
+                </p>
+                
+                <div className="flex flex-wrap justify-center gap-4 mb-12">
+                  <span className="px-4 py-2 rounded-xl bg-black/30 backdrop-blur-md border border-white/10 text-white text-sm sm:text-base font-medium flex items-center shadow-lg">
+                    {t.feat1}
+                  </span>
+                  <span className="px-4 py-2 rounded-xl bg-black/30 backdrop-blur-md border border-white/10 text-white text-sm sm:text-base font-medium flex items-center shadow-lg">
+                    {t.feat2}
+                  </span>
+                  <span className="px-4 py-2 rounded-xl bg-black/30 backdrop-blur-md border border-white/10 text-white text-sm sm:text-base font-medium flex items-center shadow-lg">
+                    {t.feat3}
+                  </span>
+                </div>
+
+                <button 
+                  onClick={() => setIsStarted(true)}
+                  className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full font-bold text-lg transition-all shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:shadow-[0_0_40px_rgba(79,70,229,0.8)] hover:-translate-y-1 overflow-hidden"
+                >
+                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
+                  <Sparkles className="w-5 h-5 relative z-10" />
+                  <span className="relative z-10">{t.tryNow}</span>
+                </button>
+              </main>
+            </div>
+          )}
+
+          {isStarted && (
+            <div className="relative z-10 flex flex-col min-h-screen animate-in fade-in zoom-in-95 duration-500">
+              
+              <nav className="w-full z-20 px-4 py-4 sm:px-6 lg:px-8 flex justify-end items-center">
+                <button 
+                  onClick={() => setLang(lang === 'en' ? 'zh' : 'en')}
+                  className="p-2 px-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition-colors flex items-center gap-2 text-sm font-medium text-white shadow-sm"
+                >
+                  <Globe className="w-4 h-4" />
+                  <span className="hidden sm:inline">{lang === 'en' ? '繁體' : 'EN'}</span>
+                </button>
+              </nav>
+
+              <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex flex-col">
+                
+                <div className="mb-8">
+                  <div className="flex justify-between relative">
+                    <div className="absolute left-5 right-5 top-5 -translate-y-1/2 h-1 z-0">
+                      <div className={`absolute inset-0 w-full h-full ${theme === 'dark' ? 'bg-gray-800/80' : 'bg-white/60'} rounded-full`}></div>
+                      <div 
+                        className="absolute left-0 top-0 h-full bg-indigo-500 rounded-full transition-all duration-500 ease-in-out shadow-[0_0_10px_rgba(99,102,241,0.8)]"
+                        style={{ width: `${((step - 1) / (steps.length - 1)) * 100}%` }}
+                      ></div>
+                    </div>
+                    
+                    {steps.map((s, idx) => {
+                      const isActive = step >= s.num;
+                      const isCurrent = step === s.num;
+                      return (
+                        <div key={s.num} className="relative z-10 flex flex-col items-center gap-2">
+                          <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 border-2 
+                            ${isActive ? 'bg-indigo-600 border-indigo-500 text-white shadow-[0_0_15px_rgba(79,70,229,0.5)]' : theme === 'dark' ? 'bg-gray-900 border-gray-700 text-gray-400' : 'bg-white border-gray-200 text-gray-500'}
+                            ${isCurrent ? 'ring-4 ring-indigo-500/30' : ''}
+                          `}>
+                            {isActive && !isCurrent ? <Check className="w-5 h-5" /> : s.icon}
+                          </div>
+                          <span className={`text-xs font-medium hidden sm:block drop-shadow-md ${isActive ? 'text-white' : 'text-gray-300'}`}>
+                            {s.title}
+                          </span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <div className={`flex flex-col flex-1 rounded-2xl border shadow-2xl overflow-hidden transition-colors duration-300 backdrop-blur-xl ${theme === 'dark' ? 'bg-gray-900/85 border-gray-700/50' : 'bg-white/90 border-white/50'}`}>
+                  
+                  <div className="p-6 sm:p-8 flex flex-col justify-between w-full h-full min-h-[720px]">
+                    
+                    {isGenerating || isDone ? (
+                      <div className="flex flex-col items-center justify-center flex-1 my-auto animate-in zoom-in fade-in duration-500">
+                        {isGenerating ? (
+                          <>
+                            <div className="relative w-20 h-20 mb-8">
+                              <div className="absolute inset-0 border-4 border-indigo-500/20 rounded-full"></div>
+                              <div className="absolute inset-0 border-4 border-indigo-600 rounded-full border-t-transparent animate-spin"></div>
+                            </div>
+                            <h3 className="text-2xl font-bold mb-3 text-center">{t.generating}</h3>
+                            <p className={`text-sm text-center ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                              Analyzing visual styles, writing tasty copy, and putting it all together...
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <div className="w-20 h-20 mb-8 bg-green-500/10 text-green-500 rounded-full flex items-center justify-center">
+                              <Check className="w-10 h-10" />
+                            </div>
+                            <h3 className="text-2xl font-bold mb-3 text-center">{t.success}</h3>
+                            <p className={`text-sm text-center ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                              {t.successDesc}
+                            </p>
+                            <button 
+                              onClick={() => { setIsDone(false); setStep(1); }}
+                              className="mt-8 px-6 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm transition-colors shadow-sm shadow-indigo-500/20"
+                            >
+                              {t.createAnother}
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    ) : (
+                      <>
+                        <div className="w-full grid overflow-x-hidden">
+                          
+                          {/* --- STEP 1: VISUALS --- */}
+                          <div className={`col-start-1 row-start-1 space-y-8 transition-all duration-500 ease-in-out ${
+                            step === 1 ? 'translate-x-0 opacity-100 visible z-10 pointer-events-auto' : 
+                            step > 1 ? '-translate-x-12 opacity-0 invisible z-0 pointer-events-none' : 
+                            'translate-x-12 opacity-0 invisible z-0 pointer-events-none'
+                          }`}>
+                            <h2 className="text-[28px] font-bold mb-6">{t.step1}</h2>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                              <div className="flex flex-col">
+                                <div className="flex justify-between items-start mb-3 min-h-[44px]">
+                                  <div className="flex flex-col">
+                                    <label className="text-sm font-semibold">{t.restaurantName}</label>
+                                    <span className="text-xs text-transparent mt-1 select-none hidden md:block" aria-hidden="true">spacer</span>
+                                  </div>
+                                  <div className="pt-0.5 flex-shrink-0">
+                                    <CustomToggle 
+                                      label={t.showOnPoster} 
+                                      checked={formData.showName} 
+                                      onChange={(e) => setFormData({...formData, showName: e.target.checked})} 
+                                    />
+                                  </div>
+                                </div>
+                                
+                                <input 
+                                  type="text" 
+                                  className={`w-full h-12 rounded-lg border px-4 outline-none transition-colors ${theme === 'dark' ? 'bg-gray-950/50 border-gray-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500' : 'bg-white/80 border-gray-300 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600'}`}
+                                  placeholder={t.dishNamePlaceholder}
+                                  value={formData.restaurantName}
+                                  onChange={(e) => setFormData({...formData, restaurantName: e.target.value})}
+                                />
+
+                                {formData.showName && (
+                                  <div className="mt-4 space-y-1.5 animate-in fade-in duration-300">
+                                     <label className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{t.position}</label>
+                                     <div className="relative">
+                                       <select 
+                                         className={`w-full h-11 rounded-lg border px-4 outline-none transition-colors appearance-none pr-10 cursor-pointer ${theme === 'dark' ? 'bg-gray-950/50 border-gray-700 focus:border-indigo-500' : 'bg-white/80 border-gray-300 focus:border-indigo-600'}`}
+                                         value={formData.namePosition}
+                                         onChange={(e) => setFormData({...formData, namePosition: e.target.value})}
+                                       >
+                                         <option value="top-left">{t.posTopLeft}</option>
+                                         <option value="top-right">{t.posTopRight}</option>
+                                         <option value="bottom-left">{t.posBottomLeft}</option>
+                                         <option value="bottom-right">{t.posBottomRight}</option>
+                                       </select>
+                                       <ChevronDown className={`absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`} />
+                                     </div>
+                                  </div>
+                                )}
+                              </div>
+
+                              <div className="flex flex-col">
+                                <div className="flex justify-between items-start mb-3 min-h-[44px]">
+                                  <div className="flex flex-col">
+                                    <label className="text-sm font-semibold">{t.logoUpload}</label>
+                                    <span className={`text-xs mt-1 font-normal ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{t.logoDesc}</span>
+                                  </div>
+                                  <div className="pt-0.5 flex-shrink-0">
+                                    <CustomToggle 
+                                      label={t.showOnPoster} 
+                                      checked={formData.showLogo} 
+                                      onChange={(e) => setFormData({...formData, showLogo: e.target.checked})} 
+                                    />
+                                  </div>
+                                </div>
+
+                                <div className={`relative flex items-center justify-center border-2 border-dashed rounded-lg h-12 overflow-hidden transition-colors cursor-pointer hover:border-indigo-500 ${theme === 'dark' ? 'border-gray-700 bg-gray-950/50' : 'border-gray-300 bg-white/50'}`}>
+                                  <input type="file" accept="image/*" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={(e) => handleImageUpload(e, 'logoPreview')} />
+                                  {formData.logoPreview ? (
+                                    <div className="flex items-center gap-3 px-4 w-full">
+                                      <img src={formData.logoPreview} alt="Logo" className="h-8 w-8 object-contain bg-white/80 rounded" />
+                                      <span className="text-sm truncate">Logo selected</span>
+                                    </div>
+                                  ) : (
+                                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                                      <Upload className="w-4 h-4" /> <span>Upload File</span>
+                                    </div>
+                                  )}
+                                </div>
+
+                                {formData.showLogo && (
+                                  <div className="mt-4 space-y-1.5 animate-in fade-in duration-300">
+                                     <label className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{t.position}</label>
+                                     <div className="relative">
+                                       <select 
+                                         className={`w-full h-11 rounded-lg border px-4 outline-none transition-colors appearance-none pr-10 cursor-pointer ${theme === 'dark' ? 'bg-gray-950/50 border-gray-700 focus:border-indigo-500' : 'bg-white/80 border-gray-300 focus:border-indigo-600'}`}
+                                         value={formData.logoPosition}
+                                         onChange={(e) => setFormData({...formData, logoPosition: e.target.value})}
+                                       >
+                                         <option value="top-left">{t.posTopLeft}</option>
+                                         <option value="top-right">{t.posTopRight}</option>
+                                         <option value="bottom-left">{t.posBottomLeft}</option>
+                                         <option value="bottom-right">{t.posBottomRight}</option>
+                                       </select>
+                                       <ChevronDown className={`absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`} />
+                                     </div>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+
+                            <hr className={`border-t ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`} />
+
+                            <div className="space-y-2">
+                              <label className="text-sm font-semibold block">{t.dishName}</label>
+                              <input 
+                                type="text" 
+                                className={`w-full h-12 rounded-lg border px-4 outline-none transition-colors ${theme === 'dark' ? 'bg-gray-950/50 border-gray-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500' : 'bg-white/80 border-gray-300 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600'}`}
+                                placeholder={t.dishNamePlaceholder}
+                                value={formData.dishName}
+                                onChange={(e) => setFormData({...formData, dishName: e.target.value})}
+                              />
+                            </div>
+
+                            <div className="space-y-4">
+                              <div className="flex justify-between items-end">
+                                <label className="text-sm font-semibold block">{t.dishImage}</label>
+                                <span className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{t.dishDesc}</span>
+                              </div>
+                              
+                              <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+                                <div className={`md:col-span-3 relative flex flex-col items-center justify-center border-2 border-dashed rounded-xl p-8 text-center transition-colors hover:border-indigo-500 cursor-pointer min-h-[200px] ${theme === 'dark' ? 'border-gray-700 bg-gray-950/50' : 'border-gray-300 bg-white/50'}`}>
+                                   <input type="file" accept="image/jpeg, image/png, image/webp" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={(e) => handleImageUpload(e, 'dishPreview')} />
+                                   <ImageIcon className={`w-10 h-10 mb-3 ${theme === 'dark' ? 'text-gray-500' : 'text-gray-400'}`} />
+                                   <p className={`text-sm font-medium ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>{t.dragDrop}</p>
+                                </div>
+                                
+                                <div className="md:col-span-2 flex flex-col items-center justify-center">
+                                  <div className={`w-full max-w-[160px] aspect-[4/5] rounded-lg border overflow-hidden flex items-center justify-center relative shadow-inner ${theme === 'dark' ? 'border-gray-700 bg-gray-900/50' : 'border-gray-200 bg-gray-100/50'}`}>
+                                    {formData.dishPreview ? (
+                                      <img src={formData.dishPreview} alt="Preview" className="w-full h-full object-cover" />
+                                    ) : (
+                                      <span className={`text-xs font-mono ${theme === 'dark' ? 'text-gray-500' : 'text-gray-400'}`}>4:5 Preview</span>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* --- STEP 2: DESIGN & STYLE --- */}
+                          <div className={`col-start-1 row-start-1 space-y-8 transition-all duration-500 ease-in-out ${
+                            step === 2 ? 'translate-x-0 opacity-100 visible z-10 pointer-events-auto' : 
+                            step > 2 ? '-translate-x-12 opacity-0 invisible z-0 pointer-events-none' : 
+                            'translate-x-12 opacity-0 invisible z-0 pointer-events-none'
+                          }`}>
+                            <h2 className="text-[28px] font-bold mb-6">{t.step2}</h2>
+
+                            <div className="space-y-3 flex flex-col">
+                              <div>
+                                <label className="text-sm font-semibold">{t.cuisine}</label>
+                                <p className={`text-xs mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{t.cuisineDesc}</p>
+                              </div>
+                              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                                {cuisines.map(c => (
+                                  <button
+                                    key={c.id}
+                                    onClick={() => setFormData({...formData, cuisine: c.id})}
+                                    className={`px-3 py-2.5 rounded-lg text-sm text-center transition-all duration-200 border ${
+                                      formData.cuisine === c.id 
+                                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20 font-medium' 
+                                        : (theme === 'dark' ? 'bg-gray-950/50 text-gray-300 border-gray-700 hover:bg-gray-800' : 'bg-white/80 text-gray-700 border-gray-300 hover:bg-gray-50')
+                                    }`}
+                                  >
+                                    {c.label[lang]}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+
+                            <hr className={`border-t ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`} />
+
+                            <div className="space-y-3">
+                               <div>
+                                <label className="text-sm font-semibold flex items-center gap-2">
+                                  <Type className="w-4 h-4" /> {t.posterCopy}
+                                </label>
+                                <p className={`text-xs mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{t.posterCopyDesc}</p>
+                              </div>
+                              <textarea 
+                                rows={5}
+                                className={`w-full rounded-lg border px-4 py-3 outline-none transition-colors resize-none ${theme === 'dark' ? 'bg-gray-950/50 border-gray-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500' : 'bg-white/80 border-gray-300 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600'}`}
+                                placeholder={t.posterCopyPlaceholder}
+                                value={formData.posterCopy}
+                                onChange={(e) => setFormData({...formData, posterCopy: e.target.value})}
+                              />
+                            </div>
+                          </div>
+
+                          {/* --- STEP 3: COPYWRITING --- */}
+                          <div className={`col-start-1 row-start-1 space-y-8 transition-all duration-500 ease-in-out ${
+                            step === 3 ? 'translate-x-0 opacity-100 visible z-10 pointer-events-auto' : 
+                            step > 3 ? '-translate-x-12 opacity-0 invisible z-0 pointer-events-none' : 
+                            'translate-x-12 opacity-0 invisible z-0 pointer-events-none'
+                          }`}>
+                            <h2 className="text-[28px] font-bold mb-6">{t.step3}</h2>
+
+                            <div className="space-y-3">
+                              <label className="text-sm font-semibold block">{t.copyStyle}</label>
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                {[
+                                  { id: 'friendly', title: t.styleFriendly, desc: t.styleFriendlyDesc },
+                                  { id: 'pro', title: t.stylePro, desc: t.styleProDesc },
+                                  { id: 'festive', title: t.styleFestive, desc: t.styleFestiveDesc }
+                                ].map(style => (
+                                  <button
+                                    key={style.id}
+                                    onClick={() => setFormData({...formData, copyStyle: style.id})}
+                                    className={`flex flex-col items-start p-4 rounded-xl border text-left transition-all backdrop-blur-sm ${
+                                      formData.copyStyle === style.id 
+                                        ? (theme === 'dark' ? 'border-indigo-500 bg-indigo-500/20 ring-1 ring-indigo-500' : 'border-indigo-600 bg-indigo-50/80 ring-1 ring-indigo-600') 
+                                        : (theme === 'dark' ? 'border-gray-700 hover:border-gray-600 bg-gray-950/50' : 'border-gray-200 hover:border-gray-300 bg-white/50')
+                                    }`}
+                                  >
+                                    <div className="flex items-center justify-between w-full mb-1">
+                                      <span className="font-semibold text-sm">{style.title}</span>
+                                      <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${formData.copyStyle === style.id ? 'border-indigo-500' : (theme === 'dark' ? 'border-gray-600' : 'border-gray-300')}`}>
+                                        {formData.copyStyle === style.id && <div className="w-2 h-2 rounded-full bg-indigo-500" />}
+                                      </div>
+                                    </div>
+                                    <span className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{style.desc}</span>
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="space-y-3">
+                               <div>
+                                <label className="text-sm font-semibold block">{t.captionNotes}</label>
+                                <p className={`text-xs mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{t.captionNotesDesc}</p>
+                              </div>
+                              <textarea 
+                                rows={6}
+                                className={`w-full rounded-lg border px-4 py-3 outline-none transition-colors resize-none ${theme === 'dark' ? 'bg-gray-950/50 border-gray-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500' : 'bg-white/80 border-gray-300 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600'}`}
+                                placeholder={t.captionNotesPlaceholder}
+                                value={formData.captionNotes}
+                                onChange={(e) => setFormData({...formData, captionNotes: e.target.value})}
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* --- Footer 按鈕區 --- */}
+                        <div className={`mt-8 pt-6 flex items-center justify-center gap-4 border-t animate-in fade-in duration-500 ${theme === 'dark' ? 'border-gray-800/50' : 'border-gray-200/50'}`}>
+                          
+                          {/* 返回按鈕 (僅在 Step 2 及其後顯示) */}
+                          {step > 1 && (
+                            <button 
+                              onClick={() => setStep(step - 1)}
+                              className={`flex items-center justify-center gap-2 w-32 py-2.5 rounded-lg font-medium text-sm transition-colors ${
+                                theme === 'dark' ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-600 hover:bg-gray-200'
+                              }`}
+                            >
+                              <ChevronLeft className="w-4 h-4" /> {t.back}
+                            </button>
+                          )}
+                          
+                          {/* 主按鈕 */}
+                          {step < 3 ? (
+                            <button 
+                              onClick={() => setStep(step + 1)}
+                              className="flex items-center justify-center gap-2 w-48 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm transition-colors shadow-sm shadow-indigo-500/20"
+                            >
+                              {t.next} <ChevronRight className="w-4 h-4" />
+                            </button>
+                          ) : (
+                            <button 
+                              onClick={simulateGeneration}
+                              className="flex items-center justify-center gap-2 w-48 py-2.5 rounded-lg font-medium text-sm transition-all shadow-md bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/30 hover:-translate-y-0.5"
+                            >
+                              <Sparkles className="w-4 h-4" /> {t.generate}
+                            </button>
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </main>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
